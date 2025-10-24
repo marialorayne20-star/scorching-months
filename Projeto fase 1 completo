@@ -1,0 +1,100 @@
+#PROJETO FASE1
+
+#variáveis:
+
+somatemp=0 
+mesesescaldantes=0
+mesmaisquente=0
+mesmenosquente=0
+maiortemp=-10
+menortemp=80
+
+
+for cont in range(12):
+    print("Ingresse o mes, utilizando número de 1 a 12")
+    mes = int(input())
+    while mes < 1 or mes > 12:
+        print("Número ingresado não é valido, reingresse mes do ano")
+        mes = int(input())
+   
+    print("Indique a temperatura máxima em Celsius para o mes ingressado")
+    temp = float(input()) 
+    while temp < -60 or temp > 50:
+        print("Temperatura ingressa é incorreta, ingresse novamente à temperatura")
+        temp = float(input())
+
+    somatemp=somatemp+temp
+
+    if temp>33:
+        mesesescaldantes= mesesescaldantes + 1
+
+    if temp> maiortemp:
+            maiortemp= temp
+            mesmaisquente = mes
+
+    if mesmaisquente == 1:
+        nomemesquente = "Janeiro"
+    elif mesmaisquente == 2:
+        nomemesquente = "Fevereiro"
+    elif mesmaisquente == 3:
+        nomemesquente = "Março"
+    elif mesmaisquente == 4:
+        nomemesquente = "Abril"
+    elif mesmaisquente == 5:
+        nomemesquente = "Maio"
+    elif mesmaisquente == 6:
+        nomemesquente = "Junho"
+    elif mesmaisquente == 7:
+        nomemesquente = "Julho"
+    elif mesmaisquente == 8:
+        nomemesquente = "Agosto"
+    elif mesmaisquente == 9:
+        nomemesquente = "Setembro"
+    elif mesmaisquente == 10:
+        nomemes_quente = "Outubro"
+    elif mesmaisquente == 11:
+        nomemesquente = "Novembro"
+    else:
+        nomemesquente = "Dezembro"  
+
+    if temp< menortemp:
+        menortemp= temp
+        mesmenosquente= mes
+    
+    mediatemp = somatemp / 12  
+
+    if mesmenosquente == 1:
+        nomemesfrio = "Janeiro"
+    elif mesmenosquente == 2:
+        nomemesfrio = "Fevereiro"
+    elif mesmenosquente == 3:
+        nomemesfrio = "Março"
+    elif mesmenosquente == 4:
+        nomemesfrio = "Abril"
+    elif mesmenosquente == 5:
+        nomemesfrio = "Maio"
+    elif mesmenosquente == 6:
+        nomemesfrio = "Junho"
+    elif mesmenosquente == 7:
+        nomemesfrio = "Julho"
+    elif mesmenosquente == 8:
+        nomemesfrio = "Agosto"
+    elif mesmenosquente == 9:
+        nomemesfrio = "Setembro"
+    elif mesmenosquente == 10:
+        nomemesfrio = "Outubro"
+    elif mesmenosquente == 11:
+        nomemesfrio = "Novembro"
+    else:
+        nomemesfrio = "Dezembro"
+
+
+print(f"Temperatura média máxima anual: {mediatemp:.2f}°C")
+
+print(f"Quantidade de meses escaldantes (acima de 33°C): {mesesescaldantes}")
+
+print(f"Mês mais escaldante: {nomemesquente} com {maiortemp}°C")
+
+print(f"Mês menos quente: {nomemesfrio} com {menortemp}°C")
+
+
